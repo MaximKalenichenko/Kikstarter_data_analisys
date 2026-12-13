@@ -1,0 +1,115 @@
+table kickstarter_projects
+	lineageTag: 95b4af39-11c2-431c-8cf3-41cf22020964
+
+	column Subcategory
+		dataType: string
+		isHidden
+		lineageTag: cfea5d35-3249-463c-82a4-b2e7c23517d9
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Launched
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 974e9a31-7b99-4673-87cc-cad9d0374a5f
+		summarizeBy: none
+		sourceColumn: Launched
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Deadline
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 6c85a4a1-3870-479d-add5-4c0a5a3779a1
+		summarizeBy: none
+		sourceColumn: Deadline
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Goal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9728f28f-0060-4ffd-ab5f-0d26eacb7470
+		summarizeBy: sum
+		sourceColumn: Goal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pledged
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3090fa18-ca7f-45ad-b549-c6d5fb60d297
+		summarizeBy: sum
+		sourceColumn: Pledged
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Backers
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9801d5bc-665e-44f2-8ac3-273e28b3c326
+		summarizeBy: sum
+		sourceColumn: Backers
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: eb74cf85-983c-4b65-ba55-70f6ebe57ed9
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		isHidden
+		lineageTag: 09a31fe2-c46a-495e-993c-20217239a63e
+		summarizeBy: none
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kickstarter_projects = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Максим\Cursi_work\My work\kickstarter_projects.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", type text}, {"Name", type text}, {"Category", type text}, {"Subcategory", type text}, {"Country", type text}, {"Launched", type datetime}, {"Deadline", type date}, {"Goal", Int64.Type}, {"Pledged", Int64.Type}, {"Backers", Int64.Type}, {"State", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Name", "Category", "Country"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

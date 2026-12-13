@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["kickstarter_projects","DimProjects","DimCategory","_measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table kickstarter_projects
+ref table DimProjects
+ref table DimCategory
+ref table DimCalendarDAX
+ref table _measures
+
+ref cultureInfo en-US
+

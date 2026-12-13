@@ -1,0 +1,19 @@
+relationship 1800bb7c-fd8c-982a-3847-ad1f70cc7492
+	fromColumn: kickstarter_projects.Subcategory
+	toColumn: DimCategory.Subcategory
+
+relationship 2b93a711-302b-9382-8254-1a44ce9dabc7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: kickstarter_projects.ID
+	toColumn: DimProjects.ID
+
+relationship 9464c471-c8e4-9374-da94-e2dcd24c1e20
+	isActive: false
+	fromColumn: kickstarter_projects.Launched
+	toColumn: DimCalendarDAX.Date
+
+relationship d067f655-d72f-90f7-1825-d2f75d9dbdf6
+	fromColumn: kickstarter_projects.Deadline
+	toColumn: DimCalendarDAX.Date
+

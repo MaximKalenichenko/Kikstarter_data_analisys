@@ -1,0 +1,36 @@
+table DimCategory
+	lineageTag: 449b38be-f9d3-4409-a231-80cd5fcf3952
+
+	column Category
+		dataType: string
+		lineageTag: 7a159944-d236-4ad9-854b-8879728d3eac
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: c4d29a58-6031-413e-b0fa-567e9259ff09
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCategory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Максим\Cursi_work\My work\kickstarter_projects.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", type text}, {"Name", type text}, {"Category", type text}, {"Subcategory", type text}, {"Country", type text}, {"Launched", type datetime}, {"Deadline", type date}, {"Goal", Int64.Type}, {"Pledged", Int64.Type}, {"Backers", Int64.Type}, {"State", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Goal", "Pledged", "Backers", "State", "Deadline", "Launched", "ID", "Name", "Country"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Subcategory"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

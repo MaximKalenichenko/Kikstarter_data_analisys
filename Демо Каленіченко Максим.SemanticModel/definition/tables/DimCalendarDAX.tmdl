@@ -1,0 +1,49 @@
+table DimCalendarDAX
+	lineageTag: a8e3724e-b5e1-437c-8a92-299d8ff3c5ca
+
+	column Date
+		formatString: Short Date
+		lineageTag: 698f7ce5-fb0d-4cf6-861a-bb1db1afc73b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year = YEAR(DimCalendarDAX[Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: b46a111f-3341-4905-baf7-30fb88cf62f4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = QUARTER(DimCalendarDAX[Date])
+		formatString: 0
+		lineageTag: 798bcf43-52c5-4fa4-97ab-a941091c9fde
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Month = MONTH(DimCalendarDAX[Date])
+		formatString: 0
+		lineageTag: dc2a2c7f-dfe6-4f2a-ba06-c1ae13c8f859
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Day = DAY(DimCalendarDAX[Date])
+		formatString: 0
+		lineageTag: 3aca6165-0714-4df5-9fc3-ccf1886a02a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition DimCalendarDAX = calculated
+		mode: import
+		source = CALENDAR(MIN(kickstarter_projects[Launched]), MAX(kickstarter_projects[Deadline]))
+
+	annotation PBI_Id = 54ca4e37c6aa42aaaf184faba415e05f
+

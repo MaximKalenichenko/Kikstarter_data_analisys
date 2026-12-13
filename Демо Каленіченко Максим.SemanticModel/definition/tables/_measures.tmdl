@@ -1,0 +1,110 @@
+table _measures
+	lineageTag: 363485d7-59a7-4752-a895-b599a2095853
+
+	measure SumGoal = SUM(kickstarter_projects[Goal])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 464059b4-9186-4c09-9dd6-afab20893c50
+
+	measure SumPledged = SUM(kickstarter_projects[Pledged])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: cdb60d8a-c385-4987-91c6-3e9c1e6e6c06
+
+	measure SumBackers = SUM(kickstarter_projects[Backers])
+		formatString: 0
+		lineageTag: 6f2f986c-b8a5-49bc-9d2d-c1f69de9e7b7
+
+	measure FundingGap = [SumGoal] - [SumPledged]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7c312be2-ce54-4d84-87f0-0d896c843798
+
+	measure CountOfProjects = COUNT(DimProjects[ID])
+		formatString: 0
+		lineageTag: 0d8e812d-b707-4e62-b4a8-66f8c272a068
+
+	measure %State =
+			DIVIDE([CountOfProjects], CALCULATE(
+			        [CountOfProjects],
+			        ALL(kickstarter_projects[State])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2b47b037-249d-460a-8c36-b13285eb9569
+
+	measure AllProjects = CALCULATE([CountOfProjects], ALL(kickstarter_projects))
+		formatString: 0
+		lineageTag: 16386223-1c46-4daa-9605-72bdf35bfddb
+
+	measure %AbsState =
+			DIVIDE(CALCULATE(
+			        [CountOfProjects],
+			        ALLSELECTED(kickstarter_projects[State])), [CountOfProjects])
+		lineageTag: 0e4218e1-13c6-4092-8845-566c5619d3a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CategoryColor =
+			
+			SWITCH(
+			    SELECTEDVALUE(DimCategory[Category]),
+			    "Fashion", "#E74C3C",
+			    "Film & Video", "#F39C12",
+			    "Art", "#F1C40F",
+			    "Technology", "#2ECC71",
+			    "Journalism", "#1ABC9C",
+			    "Publishing", "#3498DB",
+			    "Theater", "#2980B9",
+			    "Music", "#9B59B6",
+			    "Photography", "#8E44AD",
+			    "Games", "#2C3E50",
+			    "Design", "#E67E22",
+			    "Crafts", "#D35400",
+			    "Food", "#C0392B",
+			    "Comics", "#27AE60",
+			    "Dance", "#16A085",
+			    "#808080"
+			    )
+		lineageTag: 7912e1a4-b889-472f-9069-b4b6c395f827
+
+	measure StateColor =
+			
+			SWITCH(
+			    SELECTEDVALUE(kickstarter_projects[State]),
+			    "Canceled", "#1A2530",
+			    "Failed", "#C81D25",
+			    "Live", "#006D44",
+			    "Successful", "#006D44",
+			    "Suspended", "#D48200",
+			    "#808080"
+			    )
+		lineageTag: f20a170e-bc7c-483b-ab49-dddc51dfe5ba
+
+	measure %SuccProj = ```
+			DIVIDE(
+			    CALCULATE(
+			        [CountOfProjects],
+			        kickstarter_projects[State] = "Successful"
+			    ),
+			    CALCULATE(
+			        [CountOfProjects],
+			        ALLSELECTED(kickstarter_projects[State])
+			    )
+			)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 05b0188a-cecc-4a7f-866c-fe6ab5a5f9e2
+
+	partition _measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wis9NTSwuLUotVoqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
