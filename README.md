@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # Kikstarter\_data\_analisys
 
 
@@ -8,6 +9,9 @@
 
 Короткий опис проєкту: дашборд створено для аналізу касових зборів, бюджетів та окупності фільмів. Допомагає визначити найприбутковіші жанри та оцінити динаміку релізів.
 
+=======
+# Analysis of Film Profitability and Performance Metrics
+>>>>>>> Stashed changes
 
 
 ## Інтерактивний огляд
