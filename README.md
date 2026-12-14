@@ -10,7 +10,7 @@
 
 
 
-\## Інтерактивний огляд
+## Інтерактивний огляд
 <img width="1308" height="734" alt="demo" src="https://github.com/user-attachments/assets/077ff857-c2c0-4e80-b947-b9ea3c28f8f1" />
 
 
